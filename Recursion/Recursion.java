@@ -62,4 +62,45 @@ public class Recursion {
 
         return Math.max(strDist(str.substring(1), sub), strDist(str.substring(1, len - 1), sub));
     }
+
+    public int triangle(int rows){
+        if (rows == 0) return 0;
+        return rows + triangle(rows-1);
+    }
+
+    public String stringClean(String str){
+        if (str.length() <= 1) return str;
+        if (str.charAt(0) == str.charAt(1)) {
+            str = str.substring(1);
+            return stringClean(str);
+        }
+        return str.charAt(0) + stringClean(str.substring(1));
+    }
+
+    public String pairStar(String str){
+        if (str.length() <= 1) return str;
+        if (str.charAt(0) == str.charAt(1)){
+            str = str.charAt(0) + "*" + str.substring(1);
+            return  pairStar(str);
+        }
+        return str.charAt(0) + pairStar(str.substring(1));
+    }
+
+    public String allStar(String str){
+        if (str.length() <= 1) return str;
+        str = str.charAt(0) + "*" + str.substring(1);
+        return str.substring(0, 2) + allStar(str.substring(2));
+    }
+
+    public boolean nestParen(String str){
+        if (str.isEmpty()) return true;
+        int len = str.length();
+        if (str.charAt(0) == '(' && str.charAt(len - 1) == ')') return nestParen(str.substring(1, len-1));
+        return false;
+    }
+
+    public int sumDigits(int n){
+        if (n == 0) return 0;
+        return n % 10 + sumDigits(n/10);
+    }
 }
